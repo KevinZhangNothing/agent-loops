@@ -6,9 +6,9 @@ permissions:
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
   schedule:
     - cron: '17 9 * * *'
 
@@ -51,7 +51,7 @@ jobs:
               '',
               recs.length ? '### Top suggestions\n' + recs.map(r => `- ${r}`).join('\n') : '_No suggestions — looking good._',
               '',
-              '<sub>Posted by `audit.yml` · [loop-audit docs](https://github.com/KevinZhangNothing/agent-loops/tree/main/tools/loop-audit)</sub>',
+              '<sub>Posted by `audit.yml` · [loop-audit docs](https://github.com/KevinZhangNothing/agent-loops/tree/master/tools/loop-audit)</sub>',
             ].join('\n');
             await github.rest.issues.createComment({
               owner: context.repo.owner,
