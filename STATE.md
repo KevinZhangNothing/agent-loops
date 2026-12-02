@@ -36,7 +36,7 @@
 
 ## Safety & Gates
 
-- No auto-merge on main (see [LOOP.md](LOOP.md#safety--gates))
+- No auto-merge on the default branch (see [LOOP.md](LOOP.md#safety--gates))
 - Worktrees required for unattended code changes
 - Denylist: showcase assets, primitives docs, audit scoring logic
 
