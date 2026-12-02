@@ -29,7 +29,7 @@
     "url": "git+https://github.com/KevinZhangNothing/agent-loops.git",
     "directory": "tools/loop-sync"
   },
-  "homepage": "https://github.com/KevinZhangNothing/agent-loops/tree/main/tools/loop-sync#readme",
+  "homepage": "https://github.com/KevinZhangNothing/agent-loops/tree/master/tools/loop-sync#readme",
   "bugs": {
     "url": "https://github.com/KevinZhangNothing/agent-loops/issues"
   },
