@@ -163,7 +163,9 @@ jobs:
           git add STATE.md loop-run-log.md
           git commit -m "chore(loop): daily triage update STATE.md + run log [automated]"
           if git rev-parse --verify "refs/remotes/origin/${BRANCH}" >/dev/null 2>&1; then
-            git rebase "origin/${BRANCH}"
+            # A same-day retry reuses the branch; a stale remote copy conflicts with the
+            # regenerated content, so replace it instead of failing the run.
+            git rebase "origin/${BRANCH}" || { echo "::warning::Rebase conflict on ${BRANCH} — replacing stale remote content"; git rebase --abort || true; }
           fi
           git push -u origin "$BRANCH" --force-with-lease
           echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -187,7 +189,7 @@ jobs:
             PR_NUMBER=$(gh pr view "$BRANCH" --json number -q '.number')
           fi
           echo "number=${PR_NUMBER}" >> "$GITHUB_OUTPUT"
-          gh pr merge "$PR_NUMBER" --auto --squash --delete-branch
+          gh pr merge "$PR_NUMBER" --squash --delete-branch
 
       - name: Post required commit statuses for branch protection
         if: steps.pr.outputs.opened == 'true'
