@@ -14,6 +14,10 @@ on:
 
 jobs:
   audit:
+    # Bot PRs are opened by GITHUB_TOKEN and validated inline by the workflow that
+    # creates them; the PR gate here only produced failed check runs, because the bot
+    # merges and deletes its branch while these runs are still starting.
+    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'automated/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
