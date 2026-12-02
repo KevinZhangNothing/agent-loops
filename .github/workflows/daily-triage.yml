@@ -58,34 +58,12 @@ jobs:
 
       - name: Update STATE.md
         run: |
-          DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          SCORE="${{ steps.audit.outputs.score }}"
-          LEVEL="${{ steps.audit.outputs.level }}"
-          FAILING="${{ steps.workflows.outputs.failing }}"
-          cat > STATE.md <<EOF
-          # Loop State — agent-loops reference
-
-          Last run: ${DATE} (automated daily-triage workflow)
-
-          ## High Priority (loop is acting or waiting on human)
-
-          - Maintain loop readiness score ≥ 58 (current: **${SCORE}**, level **${LEVEL}**).
-          - Keep npm packages current after tool changes (tag \`loop-audit-v*\`, \`loop-init-v*\`, \`loop-cost-v*\` — see docs/RELEASE.md).
-          $([ "$FAILING" -gt 0 ] && echo "- **${FAILING}** dogfood workflow(s) failing — investigate CI.")
-
-          ## Watch List
-
-          - Expand contributor failure stories (dependency sweeper, multi-loop).
-          - Collect a production story for Post-Merge Cleanup.
-          - Validate \`loop-init\` scaffolds on fresh projects across all patterns.
-
-          ## Recent Noise (ignored this run)
-
-          —
-
-          ---
-          Run log: Updated by \`.github/workflows/daily-triage.yml\`. See \`LOOP.md\` for cadence and gates.
-          EOF
+          # STATE.md is hand-maintained. Only the machine-owned lines are refreshed.
+          # Rewriting the file wholesale deletes the sections humans edit.
+          node scripts/update-state.mjs \
+            --score "${{ steps.audit.outputs.score }}" \
+            --level "${{ steps.audit.outputs.level }}" \
+            --failing "${{ steps.workflows.outputs.failing }}"
 
       - name: Append loop-run-log.md
         id: runlog
