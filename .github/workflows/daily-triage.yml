@@ -150,7 +150,7 @@ jobs:
           echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
           echo "opened=true" >> "$GITHUB_OUTPUT"
 
-          EXISTING=$(gh pr list --head "${{ github.repository_owner }}:${BRANCH}" --base master --state open --json number -q '.[0].number' 2>/dev/null || true)
+          EXISTING=$(gh pr list --head "${BRANCH}" --base master --state open --json number -q '.[0].number' 2>/dev/null || true)
           if [ -n "$EXISTING" ] && [ "$EXISTING" != "null" ]; then
             echo "PR #$EXISTING already open"
             PR_NUMBER="$EXISTING"
