@@ -22,3 +22,4 @@ Append one entry per run. Prune entries older than 30 days.
 <!-- Loop appends below this line -->
 
 {"run_id":"2026-12-02T06:57:56Z","pattern":"daily-triage","duration_s":5,"items_found":1,"actions_taken":1,"escalations":0,"tokens_estimate":52000,"readiness_score":100,"outcome":"report-only","workflow_run":"46828761597"}
+{"run_id":"2026-12-03T09:40:35Z","pattern":"daily-triage","duration_s":6,"items_found":3,"actions_taken":1,"escalations":2,"tokens_estimate":52000,"readiness_score":100,"outcome":"escalated","workflow_run":"47078333550"}
