@@ -2,7 +2,7 @@
 
 **Owner:** Daily Triage Loop (L1 report-only)  
 **Cadence & Gates:** See [LOOP.md](LOOP.md#active-loops)  
-**Last run:** 2026-12-31T15:54:20Z (automated daily-triage workflow)
+**Last run:** 2027-01-01T16:15:45Z (automated daily-triage workflow)
 
 ## Active Loops
 
